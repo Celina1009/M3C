@@ -92,20 +92,23 @@ Between FY2023 and FY2025, disability compensation recipient counts and compensa
 
 
 ### 4.4 Data Integrity Verification
-
+Data integrity across all seven source files was verified prior to cleaning and integration by checking record counts, data types, missing values, duplicate records, geographic key formatting, and numeric sign constraints. In the FY2023–FY2025 VA Disability Compensation recipient files (3,147, 3,148, and 3,148 rows, respectively), zero exact duplicate rows and zero null values were found, all 15 columns were stored as expected integer or object types, and no negative recipient counts occurred; however, county_fips was stored as an integer (causing 4-digit codes for states with leading-zero FIPS prefixes and 1-digit 0 values for non-county rows to lose leading zeros) and county_fips == 0 appeared twice per year under OTHER FOREIGN COUNTRIES and UNKNOWN. In the GDX files (3,819 rows in FY2023, 7,464 in FY2024, and 7,452 in FY2025), all rows carried join_status == "BLOCKED_MISSING_COUNTY_FIPS_IN_SOURCE_CSV" with no county_fips column present; 63 exact duplicate rows appeared in FY2023 and 5 in FY2024, state_fips_if_available was mostly null in FY2024 (7,358 of 7,464 missing) and FY2025 (7,346 of 7,452 missing), and negative values occurred in select expenditure columns (such as construction_usd and general_operating_usd in FY2023, category_2_usd in FY2024, and category_4_usd in FY2025). Finally, IntegrationReady_VetPop2023_County.csv (781,200 rows across 3,150 unique county_fips values, 248 rows per FIPS) contained zero exact duplicates, zero nulls, and no negative veteran counts, but had 4-digit integer FIPS codes (78,864 rows) due to missing leading zeros and PARTIAL_DATE_AGE_SEX_OVERWRITTEN_AS_0_IN_SOURCE_CSV across all rows.
 
 ## 5. Data Quality Assessment
 
 ### 5.1 Pre-Integration Data Quality Assessment
 
 #### Accuracy
+Numeric counts in the VA Disability Compensation recipient files and VetPop2023 file are non-negative integers, supporting baseline numeric validity, but structural and source anomalies affect join and demographic accuracy. Specifically, GDX records are flagged as BLOCKED_MISSING_COUNTY_FIPS_IN_SOURCE_CSV, IntegrationReady_VetPop2023_County.csv carries PARTIAL_DATE_AGE_SEX_OVERWRITTEN_AS_0_IN_SOURCE_CSV across all 781,200 records (meaning granular age/sex/date cell labels cannot be trusted for disaggregated slicing), county_fips integer storage strips leading zeros from 4-digit FIPS codes, and GDX contains occasional negative expenditure entries (accounting adjustments/reversals) as well as exact duplicate rows in FY2023 (63) and FY2024 (5).
 
 #### Completeness
+Completeness varies substantially across datasets and fields. The FY2023–FY2025 recipient files and the VetPop2023 file have 0% missing values across all columns, though each dataset mixes county and non-county rows (e.g., 3 non_county_aggregate rows per year in recipients and 248 non_county_aggregate rows in VetPop2023). In contrast, GDX files lack a populated county_fips key altogether (100% blocked for county FIPS joins in the source exports), and state_fips_if_available is missing in 98.58% of FY2024 rows (7,358/7,464) and 98.58% of FY2025 rows (7,346/7,452).
 
 #### Timeliness
+The datasets span FY2023 through FY2025 for VA Disability Compensation recipients (fiscal_year values of 2023, 2024, and 2025) and GDX (fiscal_year values of 2023, 2024, and 2025), paired with a 2023 county projection baseline in VetPop2023 (IntegrationReady_VetPop2023_County.csv). While the recipient and GDX series provide multi-year coverage through FY2025, VetPop2023 represents a static FY2023 baseline rather than year-specific FY2024/FY2025 projections, and granular date attributes in VetPop2023 were overwritten as 0 in the source data.
 
 #### Consistency
-
+Cross-file and within-file consistency requires normalization before merging. Across all three sources, county_fips is stored as int64 rather than a zero-padded 5-character string, and non-county rows in the recipient tables share county_fips = 0 (OTHER FOREIGN COUNTRIES and UNKNOWN), creating duplicate county_fips values unless filtered to geo_level == "county". Furthermore, GDX schemas shift across fiscal years—FY2023 provides named program expenditure columns and state_abbr, whereas FY2024 and FY2025 use sheet_category, expenditure_type (direct/indirect), state_fips_if_available, and numbered category_*_usd columns (up to category_5_usd in FY2024 and category_8_usd in FY2025)—and VetPop2023 is structured in long cell-level blocks (248 rows per county_fips) rather than one row per county.
 
 ### 5.2 Post-Integration Data Quality Assessment
 

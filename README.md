@@ -122,11 +122,13 @@ Standardized FIPS codes, column names, monetary units, and duplicate checks impr
 ## 6. Data Cleaning
 
 ### 6.1 VA Disability Compensation Recipients by County
+The FY2023–FY2025 VA Disability Compensation recipient files were standardized and filtered to establish a clean county-level baseline for integration. Non-county aggregate records (such as state totals, foreign countries, and unknown geographies) were excluded by retaining only rows where geo_level == "county" (3,144 counties in FY2023 and 3,145 counties in FY2024 and FY2025). County FIPS codes were normalized by stripping whitespace and trailing decimal suffixes (.0) and zero-padding to a uniform 5-character string format (county_fips), ensuring exact one-to-one key matching without duplicate FIPS entries. Recipient counts across total beneficiaries, Service-Connected Disability (SCD) rating brackets, age groups, and sex were validated as numeric fields before exporting the cleaned annual tables.
 
 ### 6.2 Geographic Distribution of VA Expenditures (GDX)
+The FY2023–FY2025 Geographic Distribution of VA Expenditures (GDX) datasets were processed to isolate county-level financial records and harmonize expenditure schemas across fiscal years. Records were filtered to county geographies (geo_level == "county") and mapped into a consistent set of monetary indicators (total_direct_expenditure_usd, compensation_pension_usd, and total_indirect_expenditure_usd), consolidating separate direct and indirect expenditure sheets in FY2024 and FY2025 into single county-level records. Because the raw GDX CSV exports lacked populated 5-digit county_fips identifiers (BLOCKED_MISSING_COUNTY_FIPS_IN_SOURCE_CSV), geographic key validation and join-status flags were preserved so unmatched county records could be systematically tracked during the left-join integration step.
 
 ### 6.3 VetPop2023 County Data
-
+The VetPop2023 county projection file (IntegrationReady_VetPop2023_County.csv, containing 781,200 rows across 3,150 counties) was cleaned and aggregated to establish a single FY2023 baseline veteran population per county. County FIPS codes were standardized to 5-digit zero-padded strings (county_fips), and veteran counts were verified as numeric values. Because the source file contained corrupted date/age/sex metadata (PARTIAL_DATE_AGE_SEX_OVERWRITTEN_AS_0_IN_SOURCE_CSV) across 248 projection and demographic cells per county, records were grouped by county_fips to produce a verified, deduplicated county-level baseline (veteran_population_fy2023) ready for one-to-one integration with the recipient and expenditure tables.
 
 ## 7. Data Integration
 

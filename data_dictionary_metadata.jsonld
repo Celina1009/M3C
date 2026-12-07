@@ -1,0 +1,291 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "M3C data dictionary metadata: VA recipients, expenditures, and veteran population",
+  "description": "Machine-readable field definitions corresponding to DataDictionary.md. Describes the reviewed integrated files and county/state growth outputs. This is descriptive metadata, not an executable validation schema. Population-rate output fields are not included because their code and files were absent from the reviewed repository.",
+  "url": "https://github.com/Celina1009/M3C",
+  "version": "059f147b4ce6d0d78b09c2ced606eb9d5e58a5c1",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Celina Saeki"
+    },
+    {
+      "@type": "Person",
+      "name": "Monika Saravanakumar"
+    },
+    {
+      "@type": "Person",
+      "name": "Manasa Thangappan"
+    },
+    {
+      "@type": "Person",
+      "name": "Millie Chu"
+    }
+  ],
+  "temporalCoverage": "2022-10-01/2025-09-30",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "U.S. counties and county equivalents, with retained Puerto Rico aggregate and incomplete Connecticut matches"
+  },
+  "measurementTechnique": "Annual recipient records left-joined to annual GDX expenditure and a fixed September 30, 2023 VetPop baseline. FIPS codes are preserved as strings.",
+  "usageInfo": "Recipient and VetPop source metadata declare CC0 1.0. GDX reuse is documented using the VA government-materials copyright policy. No blanket license is assigned to the derived outputs or team software. Suppressed recipient cells must not be reconstructed or interpreted as observed zeros.",
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "FY2023 disability compensation recipients",
+      "url": "https://www.data.va.gov/d/5uqy-ph6a"
+    },
+    {
+      "@type": "Dataset",
+      "name": "FY2024 disability compensation recipients",
+      "url": "https://www.data.va.gov/d/74ts-jsvb"
+    },
+    {
+      "@type": "Dataset",
+      "name": "FY2025 disability compensation recipients",
+      "url": "https://www.data.va.gov/d/95an-zhhy"
+    },
+    {
+      "@type": "Dataset",
+      "name": "VetPop2023 County Data 9L",
+      "url": "https://www.data.va.gov/d/jrjd-qghv"
+    },
+    {
+      "@type": "Dataset",
+      "name": "GDX FY2023",
+      "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY23.xlsx"
+    },
+    {
+      "@type": "Dataset",
+      "name": "GDX FY2024",
+      "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY24.xlsx"
+    },
+    {
+      "@type": "Dataset",
+      "name": "GDX FY2025",
+      "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY25.xlsx"
+    }
+  ],
+  "hasPart": [
+    {
+      "@type": "Dataset",
+      "name": "Integrated FY2023–FY2025 datasets",
+      "description": "Each annual file contains 21 columns. Its row key is county_fips; across annual files the key is county_fips plus fiscal_year. Puerto Rico aggregate 72000 is retained. Source recipient blanks are suppressed, but current cleaning converts them to zero. Missing GDX and VetPop matches remain null; FY2023 indirect expenditures are null by design.",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "Integrated_FY2023.csv",
+          "contentUrl": "https://raw.githubusercontent.com/Celina1009/M3C/059f147b4ce6d0d78b09c2ced606eb9d5e58a5c1/data/processed/integrated/Integrated_FY2023.csv",
+          "encodingFormat": "text/csv"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Integrated_FY2024.csv",
+          "contentUrl": "https://raw.githubusercontent.com/Celina1009/M3C/059f147b4ce6d0d78b09c2ced606eb9d5e58a5c1/data/processed/integrated/Integrated_FY2024.csv",
+          "encodingFormat": "text/csv"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Integrated_FY2025.csv",
+          "contentUrl": "https://raw.githubusercontent.com/Celina1009/M3C/059f147b4ce6d0d78b09c2ced606eb9d5e58a5c1/data/processed/integrated/Integrated_FY2025.csv",
+          "encodingFormat": "text/csv"
+        }
+      ],
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "fiscal_year",
+          "description": "Type: integer. Fiscal year of recipient and expenditure observations.",
+          "unitText": "year"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "county_fips",
+          "description": "Type: string. Five-character geographic code, including retained Puerto Rico aggregate 72000. Load as text to preserve leading zeros; a valid format alone does not imply county geography.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "state_name",
+          "description": "Type: string. Uppercase state, District of Columbia, or Puerto Rico name.",
+          "unitText": "text"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "geo_level",
+          "description": "Type: string. Recipient classification used to filter integration inputs. Known classification issue: 72000 is a territory-wide aggregate retained as county.",
+          "unitText": "category"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "total_recipients",
+          "description": "Type: integer; suppressed values should be null. Total year-end disability compensation recipients.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "scd_rating_0_to_20_pct",
+          "description": "Type: integer; suppressed values should be null. Recipients with a service-connected disability rating of 0–20%.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "scd_rating_30_to_40_pct",
+          "description": "Type: integer; suppressed values should be null. Recipients with a service-connected disability rating of 30–40%.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "scd_rating_50_to_60_pct",
+          "description": "Type: integer; suppressed values should be null. Recipients with a service-connected disability rating of 50–60%.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "scd_rating_70_to_90_pct",
+          "description": "Type: integer; suppressed values should be null. Recipients with a service-connected disability rating of 70–90%.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "scd_rating_100_pct",
+          "description": "Type: integer; suppressed values should be null. Recipients with a service-connected disability rating of 100%.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "age_17_to_44",
+          "description": "Type: integer; suppressed values should be null. Recipients aged 17–44 at fiscal year end.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "age_45_to_64",
+          "description": "Type: integer; suppressed values should be null. Recipients aged 45–64 at fiscal year end.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "age_65_plus",
+          "description": "Type: integer; suppressed values should be null. Recipients aged at least 65 at fiscal year end.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "male_recipients",
+          "description": "Type: integer; suppressed values should be null. Recipients reported as male.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "female_recipients",
+          "description": "Type: integer; suppressed values should be null. Recipients reported as female.",
+          "unitText": "recipients"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "total_direct_expenditure_usd",
+          "description": "Type: nullable numeric. FY2024/2025 total direct expenditures; FY2023 total expenditure placed under this output name. The FY2023 source is not defined as the same direct-expenditure series as later years; no inflation adjustment.",
+          "unitText": "USD"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "compensation_pension_usd",
+          "description": "Type: nullable numeric. Published Compensation & Pension expenditure category. Not compensation-only. FY2023 also includes DIC and burial allowances; scope is not harmonized across the break.",
+          "unitText": "USD"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "total_indirect_expenditure_usd",
+          "description": "Type: nullable numeric. County indirect expenditures from FY2024/2025 GDX. Do not replace FY2023 absence with zero or assume comparability with its total-expenditure column.",
+          "unitText": "USD"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "gdx_match",
+          "description": "Type: string. Result of recipient-to-GDX left join.",
+          "unitText": "category"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "veteran_population_fy2023",
+          "description": "Type: nullable numeric. Fixed September 30, 2023 VetPop baseline aggregated across age and sex. Reused for every fiscal year; it is not FY2024/FY2025 population. Source model vintage is VetPop2023.",
+          "unitText": "modeled veterans"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "vetpop_match",
+          "description": "Type: string. Result of recipient-to-FY2023-baseline left join.",
+          "unitText": "category"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "County growth output",
+      "description": "FY2023–FY2025 differences. The key is county_fips. Missing endpoints and infinite percentage changes are represented as null. Recipient results are affected by suppression-to-zero conversion; expenditure changes cross a benefit-definition break.",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "county_growth.csv",
+          "contentUrl": "https://raw.githubusercontent.com/Celina1009/M3C/059f147b4ce6d0d78b09c2ced606eb9d5e58a5c1/results/analysis/county_growth.csv",
+          "encodingFormat": "text/csv"
+        }
+      ],
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "county_fips",
+          "description": "Type: string. Union of geography identifiers in all three integrated years. 3153 unique codes include both Connecticut boundary systems and Puerto Rico.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "perc_recp",
+          "description": "Type: nullable numeric. Percentage change in recipients from FY2023 to FY2025. Formula: 100 * (total_recipients_2025 - total_recipients_2023) / total_recipients_2023. Provisional: suppressed counts are currently zero, creating invalid declines and missing denominators.",
+          "unitText": "percent"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "perc_exp",
+          "description": "Type: nullable numeric. Computed FY2023–FY2025 C&P percentage difference in the existing output. Formula: 100 * (C&P_2025 - C&P_2023) / C&P_2023. Not a validated like-for-like spending growth measure because category scope changes.",
+          "unitText": "percent"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "State growth output",
+      "description": "FY2023–FY2025 changes in sums of retained records. The key is state_name. Current output excludes rows missing either growth measure. Sums may be incomplete; suppression and expenditure comparability limitations apply.",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "state_growth.csv",
+          "contentUrl": "https://raw.githubusercontent.com/Celina1009/M3C/059f147b4ce6d0d78b09c2ced606eb9d5e58a5c1/results/analysis/state_growth.csv",
+          "encodingFormat": "text/csv"
+        }
+      ],
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "state_name",
+          "description": "Type: string. State or DC aggregation key retained after missing-growth rows are dropped.",
+          "unitText": "text"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "recipient_growth",
+          "description": "Type: nullable numeric. FY2023–FY2025 change in sums of retained recipient values. Formula: 100 * (sum_2025 - sum_2023) / sum_2023. Current sums include substituted zeros; not validated complete state totals.",
+          "unitText": "percent"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "expenditure_growth",
+          "description": "Type: nullable numeric. FY2023–FY2025 change in summed retained C&P expenditure. Formula: 100 * (sum_2025 - sum_2023) / sum_2023. Crosses definition break. pandas sum currently treats all-missing groups as zero unless min_count is set.",
+          "unitText": "percent"
+        }
+      ]
+    }
+  ]
+}

@@ -43,6 +43,8 @@ Between FY2023 and FY2025, disability compensation recipient counts and compensa
 - **Source:** U.S. Department of Veterans Affairs (VA), National Center for Veterans Analysis and Statistics.
 - **Data:** Annual disability compensation recipient counts by county.
 - **Fiscal years:** FY2023, FY2024, FY2025.
+- **Variables:**  FIPS code, county name, total recipients
+- **Description:** Number of veterans receiving disability compensation in each county at the end of each fiscal year 
 - **Format:** CSV.
 - **Storage:** `data/raw/`
 - **GitHub:** Original files are included in the repository.
@@ -54,8 +56,6 @@ Between FY2023 and FY2025, disability compensation recipient counts and compensa
 
 **Local file timestamp date:** November 13, 2026.
 
-**Description:** Number of veterans receiving disability compensation in each county at the end of each fiscal year
-**Variables:**  FIPS code, county name, total recipients
 **Ethical and Legal Considerations:**
 
 ### 4.2 Geographic Distribution of VA Expenditures (GDX)
@@ -63,14 +63,15 @@ Between FY2023 and FY2025, disability compensation recipient counts and compensa
 - **Source:** U.S. Department of Veterans Affairs.
 - **Data:** VA expenditures by geographic area and program.
 - **Fiscal years:** FY2023, FY2024, FY2025.
+- **Variables:** State, county name, C\&P expenditures
+- **Description:** VA spending by county and program, including Compensation & Pension   
 - **Format:** Excel workbooks.
 - **Storage:** `data/raw/`
 - **GitHub:** Original files are included in the repository.
 - **Source page:** [VA Geographic Distribution of Expenditures](https://www.va.gov/vetdata/Expenditures.asp)
 
 **Local file timestamp date:** November 13, 2026.
-**Description:** VA spending by county and program, including Compensation & Pension 
-**Variables:** State, county name, C\&P expenditures | Compare spending patterns with changes in recipient counts
+
 **Ethical and Legal Considerations:**
 
 ### 4.3 VetPop2023 County Data
@@ -79,13 +80,14 @@ Between FY2023 and FY2025, disability compensation recipient counts and compensa
 - **Data:** Projected veteran population by county, including demographic categories.
 - **Format:** CSV.
 - **Original filename:** `VetPop2023 county data.csv`
+- **Variables:** FIPS, date, veterans
+- **Description:** Estimated and projected veteran population by county, age group, and sex 
 - **Size:** Approximately 64 MB.
 - **Storage:** University of Illinois Box.
 - **Source page:** [VetPop2023 County Data](https://catalog.data.gov/dataset/vetpop2023-county-data-9l)
 
 **Local file timestamp date:** November 13, 2026.
-**Description:** Estimated and projected veteran population by county, age group, and sex
-**Variables:** FIPS, date, veterans
+ 
 **Ethical and Legal Considerations:**
 
 

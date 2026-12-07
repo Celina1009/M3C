@@ -284,20 +284,6 @@ python scripts/analyze_va_data.py
 
 ### Data Dictionary
 
-Loading older messages…
-https://github.com/Celina1009/M3C one of my groupmates made the README file. please past the text i should contribute in the chat
-
-Yes—I checked the new README. These are the sections you should contribute, matching its existing headings. I haven’t changed anything in GitHub.
-
-Two details need attention: Section 11 assumes you add the dictionary and metadata files, and the team still needs to choose a code license.
-
-1. Under “Manasa Thangappan” in Section 2
-Review this so it reflects the work you personally reviewed and contributed:
-
-**Documentation Lead:** I documented the project’s data lifecycle, source licensing and reuse terms, citations, and ethical considerations. I prepared a data dictionary describing the integrated variables, units, missing-value handling, and derived measures, along with machine-readable metadata identifying the datasets and their provenance. I also documented limitations involving suppressed recipient counts, geographic changes, expenditure definitions, and the use of a fixed FY2023 veteran population baseline. I reviewed the documentation against the repository’s scripts and outputs to identify inconsistencies and support accurate interpretation and reproducibility.
-2. Add “Data Lifecycle” under Section 10
-The DCC model provides a framework for connecting curation activities and responsibilities. Confirm that it was one of the models covered in your class before using this wording. 
-
 ### Data Lifecycle
 
 Our project can be mapped to the Digital Curation Centre’s [Curation Lifecycle Model](https://www.dcc.ac.uk/guidance/curation-lifecycle-model). Documentation, provenance, and preservation accompany the processing stages rather than occurring only after analysis.

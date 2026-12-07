@@ -548,7 +548,7 @@ Official documentation and licensing information are available through:
  
 
 ### Machine-Readable Metadata
-
+[Machine-readable metadata](metadata/data_dictionary_metadata.jsonld)
 
 ## 12. Licensing
 

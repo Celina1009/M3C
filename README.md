@@ -167,18 +167,109 @@ The analysis was conducted using Python, primarily Pandas, NumPy, and Matplotlib
 
 ## 9. Reproducing the Analysis
 
-### System Requirements
+### Workflow Overview
 
-### Step 1: Clone the Repository
+The workflow consists of separate Python scripts covering data acquisition, cleaning, standardization, integration, quality assessment, and analysis. Each processing step produces intermediate or final outputs that support reproducibility and traceability throughout the data lifecycle.
 
-### Step 2: Set Up the Python Environment
+### Individual Processing Steps
 
-### Step 3: Download and Verify the Data
+The processing and analysis scripts are located in the `scripts/` directory.
 
-### Step 4: Execute the Workflow
+#### 1. Acquire and verify raw datasets
 
-### Step 5: Verify Outputs
+The original VA disability compensation recipient CSV files and GDX Excel workbooks for FY2023–FY2025 are included in the repository under `data/raw/`. The VetPop2023 dataset is stored externally on Box due to its file size and can be retrieved using:
 
+```bash
+python scripts/download_vetpop.py
+```
+
+Verify the integrity of all seven raw data files using:
+
+```bash
+sha256sum -c data/raw/SHA256SUMS.txt
+```
+
+- **Input:** Raw datasets from GitHub and Box.
+- **Output:** All original data files in `data/raw/` with verified SHA-256 checksums.
+
+#### 2. Clean the raw datasets
+
+```bash
+python scripts/clean_va_data.py
+```
+
+- **Input:** Raw VA disability compensation recipient, GDX expenditure, and VetPop2023 datasets.
+- **Output:** Cleaned CSV files.
+
+#### 3. Standardize the cleaned datasets
+
+```bash
+python scripts/standardize_cleaned_data.py
+```
+
+- **Input:** Cleaned CSV files.
+- **Output:** Standardized `IntegrationReady_*.csv` files.
+
+#### 4. Prepare GDX expenditure data for integration
+
+```bash
+python scripts/prepare_gdx_integration.py
+```
+
+- **Input:** Original GDX Excel workbooks and FY2023 recipient data for geographic matching.
+- **Output:**
+  - `data/processed/Prepared_GDX_FY2023.csv`
+  - `data/processed/Prepared_GDX_FY2024.csv`
+  - `data/processed/Prepared_GDX_FY2025.csv`
+  - `data/processed/GDX_unmatched_geographies.csv`
+
+#### 5. Prepare VetPop2023 data for integration
+
+```bash
+python scripts/prepare_vetpop.py
+```
+
+- **Input:** `data/raw/VetPop2023 county data.csv`
+- **Output:** `data/processed/Prepared_VetPop_FY2023.csv`
+
+#### 6. Integrate the three datasets and generate quality assessment reports
+
+```bash
+python scripts/integrate_datasets.py
+```
+
+- **Input:** Standardized recipient datasets, prepared GDX datasets, and prepared FY2023 veteran population data.
+- **Output:**
+  - `data/processed/integrated/Integrated_FY2023.csv`
+  - `data/processed/integrated/Integrated_FY2024.csv`
+  - `data/processed/integrated/Integrated_FY2025.csv`
+  - `data/processed/integrated/Integration_QA_Summary.csv`
+  - `data/processed/integrated/Integration_Unmatched_Geographies.csv`
+
+#### 7. Perform data analysis and generate visualizations
+
+```bash
+python scripts/analyze_va_data.py
+```
+
+- **Input:** Integrated datasets stored in `data/processed/integrated/`:
+  - `Integrated_FY2023.csv`
+  - `Integrated_FY2024.csv`
+  - `Integrated_FY2025.csv`
+- **Output:** All analysis results are stored in `results/analysis/`.
+  - CSV files:
+    - `county_growth.csv`
+    - `state_growth.csv`
+    - `county_recipient_rates_fy2023.csv`
+  - Visualizations:
+    - `county_recipient_growth_histogram.png`
+    - `county_expenditure_growth_histogram.png`
+    - `county_growth_scatterplot.png`
+    - `state_growth_comparison.png`
+    - `county_recipient_rate_histogram.png`
+    - `population_recipient_rate_scatterplot.png`
+
+### Workflow Automation
 
 ## 10. Workflow
 

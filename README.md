@@ -398,7 +398,6 @@ Official documentation and licensing information are available through:
 - [openpyxl](https://openpyxl.readthedocs.io/)
 - [Matplotlib](https://matplotlib.org/)
 6. Add a References section
-Your README currently lacks a References section. Add this, incorporating any additional sources your teammates used:
 
 ## References
 
@@ -426,98 +425,9 @@ Your README currently lacks a References section. Add this, incorporating any ad
 - NumPy Developers. *NumPy documentation*. https://numpy.org/doc/
 - openpyxl contributors. *openpyxl documentation*. https://openpyxl.readthedocs.io/
 - Matplotlib Development Team. *Matplotlib documentation*. https://matplotlib.org/stable/
-One thing to flag to your group: the README now describes population-rate results and additional figures, but their code and files are not yet in the repository I checked. It also still needs the assignment’s Future Work and Challenges sections. Those are shared report-completion tasks; you do not need to claim your teammates’ work as your contribution.
-
-girl wb the data dictionary
-You’re right 😭 I gave you the paragraph about the dictionary instead of the actual dictionary. Copy everything below into a file named DataDictionary.md at the top level of your repository. This matches the files I checked.
 
 # Data Dictionary
 
-## Overview
-
-This dictionary describes the integrated FY2023–FY2025 datasets and the county- and state-level growth outputs.
-
-The integrated datasets combine:
-
-- VA Disability Compensation Recipients by County.
-- Geographic Distribution of VA Expenditures (GDX).
-- The fixed FY2023 veteran population baseline from VetPop2023.
-
-### Integrated Files
-
-- [Integrated_FY2023.csv](data/processed/integrated/Integrated_FY2023.csv)
-- [Integrated_FY2024.csv](data/processed/integrated/Integrated_FY2024.csv)
-- [Integrated_FY2025.csv](data/processed/integrated/Integrated_FY2025.csv)
-
-Each integrated file contains 21 columns. A row represents a retained recipient geography within one fiscal year. Most rows represent counties or county equivalents, but the Puerto Rico aggregate is also retained.
-
-The expected unique key across the three files is the combination of `county_fips` and `fiscal_year`.
-
-## Important Interpretation Rules
-
-- FIPS codes are identifiers, not quantities. Read them as text to preserve leading zeros.
-- Disability-rating fields ending in `_pct` contain recipient counts. The percentage in the field name describes the disability-rating band.
-- Recipient counts represent fiscal-year-end observations, while expenditures cover the fiscal year.
-- `veteran_population_fy2023` is the same FY2023 modeled population baseline in all three annual files.
-- Expenditure values are nominal U.S. dollars; they have not been adjusted for inflation.
-- Missing values and observed zeros have different meanings.
-
-### Known Suppression Limitation
-
-The original recipient datasets contain suppressed numeric values represented by blank cells. The current cleaning process replaces missing or unparseable numeric values with zero.
-
-Therefore, zeros in the integrated recipient fields cannot always be interpreted as observed zero recipients. Suppressed values should be restored as missing values before final analysis. This limitation affects totals and demographic fields.
-
-## 1. Integrated Dataset Variables
-
-| Variable | Data type | Unit | Definition and interpretation |
-|---|---|---|---|
-| `fiscal_year` | Integer | Year | Fiscal year associated with the recipient and expenditure observations: 2023, 2024, or 2025. This does not change the reference year of the fixed population baseline. |
-| `county_fips` | String | Geographic identifier | Five-character geographic code used for integration. Leading zeros must be preserved. The retained Puerto Rico code, `72000`, represents a territory-wide aggregate rather than an individual county. |
-| `state_name` | String | Geographic name | Uppercase state, District of Columbia, or Puerto Rico label associated with the recipient record. |
-| `geo_level` | String | Category | Geographic classification assigned during recipient standardization. All retained integrated records currently have the value `county`. This classification incorrectly includes the Puerto Rico aggregate and requires review. |
-| `total_recipients` | Integer | Recipients | Total number of veterans receiving disability compensation at fiscal year end. Source suppression currently may be represented as zero. |
-| `scd_rating_0_to_20_pct` | Integer | Recipients | Number of recipients with a service-connected disability rating between 0% and 20%. The field contains a count, not a percentage. |
-| `scd_rating_30_to_40_pct` | Integer | Recipients | Number of recipients with a service-connected disability rating between 30% and 40%. |
-| `scd_rating_50_to_60_pct` | Integer | Recipients | Number of recipients with a service-connected disability rating between 50% and 60%. |
-| `scd_rating_70_to_90_pct` | Integer | Recipients | Number of recipients with a service-connected disability rating between 70% and 90%. |
-| `scd_rating_100_pct` | Integer | Recipients | Number of recipients with a service-connected disability rating of 100%. |
-| `age_17_to_44` | Integer | Recipients | Number of disability compensation recipients aged 17–44 at fiscal year end. |
-| `age_45_to_64` | Integer | Recipients | Number of disability compensation recipients aged 45–64 at fiscal year end. |
-| `age_65_plus` | Integer | Recipients | Number of disability compensation recipients aged 65 or older at fiscal year end. |
-| `male_recipients` | Integer | Recipients | Number of disability compensation recipients reported as male. |
-| `female_recipients` | Integer | Recipients | Number of disability compensation recipients reported as female. |
-| `total_direct_expenditure_usd` | Numeric, nullable | U.S. dollars | For FY2024 and FY2025, total county direct expenditures from GDX. For FY2023, the source's total-expenditure value is stored under this name after conversion from thousands of dollars. The FY2023 definition is not necessarily equivalent to later direct expenditures. |
-| `compensation_pension_usd` | Numeric, nullable | U.S. dollars | County Compensation & Pension expenditures. FY2023 monetary values are multiplied by 1,000; later values are already in dollars. This is broader than disability compensation alone, and reporting scope differs between FY2023 and later years. |
-| `total_indirect_expenditure_usd` | Numeric, nullable | U.S. dollars | County indirect expenditures from the FY2024 and FY2025 GDX workbooks. This field is unavailable in the FY2023 integrated file and must not be interpreted as zero spending. |
-| `gdx_match` | String | Match category | Outcome of the recipient-to-GDX left join. Values are `MATCHED` and `NO_GDX_MATCH`. |
-| `veteran_population_fy2023` | Numeric, nullable | Modeled veterans | Estimated veteran population for September 30, 2023, aggregated across the VetPop age and sex categories for each geography. The same baseline is joined to every fiscal year. |
-| `vetpop_match` | String | Match category | Outcome of the recipient-to-FY2023-population left join. Values are `MATCHED` and `NO_VETPOP_MATCH`. |
-
-### Missing Values and Match Categories
-
-| Field or category | Meaning |
-|---|---|
-| Suppressed recipient value | The source does not publish the numeric value. It should remain missing; the current cleaner instead converts it to zero. |
-| Blank expenditure with `NO_GDX_MATCH` | The retained recipient geography has no matching record in the prepared GDX table. |
-| Blank population with `NO_VETPOP_MATCH` | The retained recipient geography has no matching record in the prepared FY2023 population table. |
-| Blank FY2023 `total_indirect_expenditure_usd` | The field is unavailable in the implemented FY2023 preparation. This is not evidence of zero indirect expenditure. |
-| `MATCHED` | A corresponding geographic record was found. This indicates linkage success, not a guarantee of substantive accuracy or cross-year comparability. |
-| `NO_GDX_MATCH` | No corresponding prepared GDX record was found. |
-| `NO_VETPOP_MATCH` | No corresponding prepared FY2023 population record was found. |
-
-Demographic categories should not be added across different dimensions. For example, age-group counts and sex counts describe overlapping populations. Summing them together would double-count recipients. Unknown demographic information and suppression can also prevent category totals from matching the overall recipient count.
-
-## 2. County Growth Output
-
-**File:** [county_growth.csv](results/analysis/county_growth.csv)
-
-This table contains FY2023–FY2025 percentage-change calculations indexed by geography. Its geographic identifiers are the union of those appearing across the integrated years, so not every row has comparable observations in both endpoint years.
-
-| Variable | Data type | Unit | Definition or calculation |
-|---|---|---|---|
-| `county_fips` | String | Geographic identifier | Identifier used to align observations across fiscal years. Preserve leading zeros. |
-| `perc_recp` | Numeric, nullable | Percent | Percentage change in total recipients: `100 × (FY2025 total_recipients − FY2023 total_recipients) / FY2023
 
 ### Machine-Readable Metadata
 

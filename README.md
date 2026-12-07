@@ -278,21 +278,10 @@ python scripts/analyze_va_data.py
 
 ### Workflow Automation
 
-## 10. Workflow
-
-### Workflow Overview
-
-### Individual Processing Steps
-
-### Workflow Automation
-
-
-## 11. Metadata and Data Documentation
+## 10. Metadata and Data Documentation
 
 ### Data Dictionary
-# Data Dictionary
-
-## Overview
+#### Overview
 
 This dictionary describes the integrated FY2023–FY2025 datasets and the county- and state-level growth outputs.
 
@@ -302,7 +291,7 @@ The integrated datasets combine:
 - Geographic Distribution of VA Expenditures (GDX).
 - The fixed FY2023 veteran population baseline from VetPop2023.
 
-### Integrated Files
+#### Integrated Files
 
 - [Integrated_FY2023.csv](data/processed/integrated/Integrated_FY2023.csv)
 - [Integrated_FY2024.csv](data/processed/integrated/Integrated_FY2024.csv)
@@ -312,7 +301,7 @@ Each integrated file contains 21 columns. A row represents a retained recipient 
 
 The expected unique key across the three files is the combination of `county_fips` and `fiscal_year`.
 
-## Important Interpretation Rules
+#### Important Interpretation Rules
 
 - FIPS codes are identifiers, not quantities. Read them as text to preserve leading zeros.
 - Disability-rating fields ending in `_pct` contain recipient counts. The percentage in the field name describes the disability-rating band.
@@ -321,13 +310,13 @@ The expected unique key across the three files is the combination of `county_fip
 - Expenditure values are nominal U.S. dollars; they have not been adjusted for inflation.
 - Missing values and observed zeros have different meanings.
 
-### Known Suppression Limitation
+#### Known Suppression Limitation
 
 The original recipient datasets contain suppressed numeric values represented by blank cells. The current cleaning process replaces missing or unparseable numeric values with zero.
 
 Therefore, zeros in the integrated recipient fields cannot always be interpreted as observed zero recipients. Suppressed values should be restored as missing values before final analysis. This limitation affects totals and demographic fields.
 
-## 1. Integrated Dataset Variables
+### 1. Integrated Dataset Variables
 
 | Variable | Data type | Unit | Definition and interpretation |
 |---|---|---|---|
@@ -353,7 +342,7 @@ Therefore, zeros in the integrated recipient fields cannot always be interpreted
 | `veteran_population_fy2023` | Numeric, nullable | Modeled veterans | Estimated veteran population for September 30, 2023, aggregated across the VetPop age and sex categories for each geography. The same baseline is joined to every fiscal year. |
 | `vetpop_match` | String | Match category | Outcome of the recipient-to-FY2023-population left join. Values are `MATCHED` and `NO_VETPOP_MATCH`. |
 
-### Missing Values and Match Categories
+#### Missing Values and Match Categories
 
 | Field or category | Meaning |
 |---|---|
@@ -367,7 +356,7 @@ Therefore, zeros in the integrated recipient fields cannot always be interpreted
 
 Demographic categories should not be added across different dimensions. For example, age-group counts and sex counts describe overlapping populations. Summing them together would double-count recipients. Unknown demographic information and suppression can also prevent category totals from matching the overall recipient count.
 
-## 2. County Growth Output
+### 2. County Growth Output
 
 **File:** [county_growth.csv](results/analysis/county_growth.csv)
 
@@ -379,7 +368,7 @@ This table contains FY2023–FY2025 percentage-change calculations indexed by ge
 | `perc_recp` | Numeric, nullable | Percent | Percentage change in total recipients: `100 × (FY2025 total_recipients − FY2023 total_recipients) / FY2023 total_recipients`. |
 | `perc_exp` | Numeric, nullable | Percent | Computed percentage difference in C&P expenditure: `100 × (FY2025 compensation_pension_usd − FY2023 compensation_pension_usd) / FY2023 compensation_pension_usd`. |
 
-### Interpretation and Missingness
+#### Interpretation and Missingness
 
 - Missing endpoint observations produce missing percentage changes.
 - A zero FY2023 denominator makes percentage change undefined. The current county analysis replaces infinite results with missing values.
@@ -387,7 +376,7 @@ This table contains FY2023–FY2025 percentage-change calculations indexed by ge
 - `perc_exp` crosses the FY2023 expenditure-definition break. It should not be interpreted as a validated like-for-like spending growth measure without additional harmonization.
 - Different Connecticut geographic systems appear across years. A geographic code appearing in only one endpoint year cannot support a direct endpoint comparison.
 
-## 3. State Growth Output
+### 3. State Growth Output
 
 **File:** [state_growth.csv](results/analysis/state_growth.csv)
 
@@ -399,7 +388,7 @@ This table aggregates retained integrated records by `state_name` and fiscal yea
 | `recipient_growth` | Numeric | Percent | `100 × (sum of FY2025 recipients − sum of FY2023 recipients) / sum of FY2023 recipients`. |
 | `expenditure_growth` | Numeric | Percent | `100 × (sum of FY2025 C&P expenditures − sum of FY2023 C&P expenditures) / sum of FY2023 C&P expenditures`. |
 
-### Interpretation and Missingness
+#### Interpretation and Missingness
 
 The current script drops rows with missing growth in either measure. The resulting file contains 49 states and the District of Columbia; Connecticut and Puerto Rico are absent.
 
@@ -407,7 +396,7 @@ State sums reflect the retained records and the current missing-value treatment.
 
 The expenditure-growth measure also crosses the FY2023 reporting-definition break and requires the same qualification as the county expenditure measure.
 
-## 4. Provenance and Maintenance
+### 4. Provenance and Maintenance
 
 The field definitions correspond to the outputs produced or used by:
 
@@ -421,7 +410,7 @@ Original source information is documented in [data_sources.md](docs/data_sources
 
 This dictionary must be updated when column names, calculations, geographic scope, or missing-value handling change. Additional population-rate output variables should be documented once their generating code and actual output files are included in the repository.
 
-### Data Lifecycle
+#### Data Lifecycle
 
 Our project can be mapped to the Digital Curation Centre’s [Curation Lifecycle Model](https://www.dcc.ac.uk/guidance/curation-lifecycle-model). Documentation, provenance, and preservation accompany the processing stages rather than occurring only after analysis.
 
@@ -549,24 +538,4 @@ Official documentation and licensing information are available through:
 - openpyxl contributors. *openpyxl documentation*. https://openpyxl.readthedocs.io/
 - Matplotlib Development Team. *Matplotlib documentation*. https://matplotlib.org/stable/
 
-# Data Dictionary
- 
 
-### Machine-Readable Metadata
-[Machine-readable metadata](metadata/data_dictionary_metadata.jsonld)
-
-## 12. Licensing
-
-### Code License
-
-### Data Licenses
-
-#### VA Disability Compensation Recipients by County
-
-#### Geographic Distribution of VA Expenditures (GDX)
-
-#### VetPop2023 County Data
-
-#### Integrated Dataset
-
-### Third-Party Software

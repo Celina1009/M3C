@@ -23,15 +23,15 @@ How did VA disability compensation recipient counts and expenditures change acro
 ### Summary of Findings
 Between FY2023 and FY2025, disability compensation recipient counts and compensation and pension expenditures increased across most counties, with mean growth rates of 11.47% and 17.33%, respectively. The two variables exhibited a moderate positive correlation, although growth varied geographically. Incorporating VetPop2023 further revealed an average estimated county-level recipient rate of 30.82% in FY2023, with more extreme rates observed among counties with smaller veteran populations.
 
-## 2. Contributors
+### Contributors
 
-### Celina Saeki
+Celina Saeki 
 
-### Monika Saravanakumar
+Monika Saravanakumar 
 
-### Manasa Thangappan
+Manasa Thangappan 
 
-### Millie Chu
+Millie Chu 
 
 ## 3. Storage and Organization
 

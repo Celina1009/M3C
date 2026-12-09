@@ -1,40 +1,52 @@
-
 # VA Disability Compensation Recipients and Expenditures by County
 
 ## 1. Project Summary
 
 ### Overview:
 This project investigates geographic and temporal changes in Department of Veterans Affairs (VA) disability compensation recipients and expenditures across U.S. counties from Fiscal Year 2023 through Fiscal Year 2025. By examining recipient counts, VA expenditures, and estimated veteran population, we aim to understand how disability compensation distribution changes across counties.
-To execute the project, we will build an automated data curation pipeline that retrieves, cleans, validates, and integrates these datasets using compatible geographic identifiers, such as county FIPS codes.
-Our workflow follows five stages:
-1.	Acquisition and Integrity: Download raw files from data.va.gov and va.gov and verify them with SHA-256 checksums.
-2.	Quality Profiling: Assess accuracy, completeness, timeliness, and consistency.
-3.	Cleaning and Harmonization: Standardize formats, units, and county identifiers across datasets and years, and handle missing values.
-4.	Integration: Join the cleaned datasets on county FIPS code and fiscal year.
-5.	Analysis: Measure county-level changes in recipients and expenditures, and visualize the results.
-We will document data limitations, including differences in expenditure reporting methods and the use of projected veteran population figures, to support reproducible analysis.
 
+To execute the project, we will build an automated data curation pipeline that retrieves, cleans, validates, and integrates these datasets using compatible geographic identifiers, such as county FIPS codes.
+
+Our workflow follows five stages:
+1. Acquisition and Integrity: Download raw files from data.va.gov and va.gov and verify them with SHA-256 checksums.
+2. Quality Profiling: Assess accuracy, completeness, timeliness, and consistency.
+3. Cleaning and Harmonization: Standardize formats, units, and county identifiers across datasets and years, and handle missing values.
+4. Integration: Join the cleaned datasets on county FIPS code and fiscal year.
+5. Analysis: Measure county-level changes in recipients and expenditures, and visualize the results.
+
+We will document data limitations, including differences in expenditure reporting methods and the use of projected veteran population figures, to support reproducible analysis.
 
 ### Research Questions:
 How did VA disability compensation recipient counts and expenditures change across U.S. counties from FY2023 to FY2025?
 
 ### Motivation
 
+Understanding how disability compensation recipients and expenditures vary across counties helps describe geographic differences in the distribution of VA benefits. Comparing FY2023 through FY2025 also allows us to identify changes in recipient counts and expenditures over time and examine how these changes relate across counties.
+
 ### Summary of Findings
 Between FY2023 and FY2025, disability compensation recipient counts and compensation and pension expenditures increased across most counties, with mean growth rates of 11.47% and 17.33%, respectively. The two variables exhibited a moderate positive correlation, although growth varied geographically. Incorporating VetPop2023 further revealed an average estimated county-level recipient rate of 30.82% in FY2023, with more extreme rates observed among counties with smaller veteran populations.
 
 ### Contributors
 
-Celina Saeki 
+Celina Saeki
 
-Monika Saravanakumar 
+Monika Saravanakumar
 
-Manasa Thangappan 
+Manasa Thangappan
 
-Millie Chu 
+Millie Chu
 
 ## 3. Storage and Organization
 
+The repository is organized into separate folders for raw data, cleaned data, processed datasets, analysis results, scripts, and documentation.
+
+- `data/raw/` contains the original recipient CSV files and GDX Excel workbooks. The large VetPop2023 dataset is stored externally on University of Illinois Box.
+- `data/cleaned/` contains cleaned and standardized datasets.
+- `data/processed/` contains prepared datasets and integrated annual files.
+- `data/processed/integrated/` contains the final integrated datasets and quality assessment reports.
+- `results/analysis/` contains the analysis CSV files and visualizations.
+- `scripts/` contains the Python scripts for data preparation, integration, analysis, and workflow automation.
+- `docs/` contains source documentation and supporting project information.
 
 ## 4. Data Description and Profiling
 
@@ -43,8 +55,8 @@ Millie Chu
 - **Source:** U.S. Department of Veterans Affairs (VA), National Center for Veterans Analysis and Statistics.
 - **Data:** Annual disability compensation recipient counts by county.
 - **Fiscal years:** FY2023, FY2024, FY2025.
-- **Variables:**  FIPS code, county name, total recipients
-- **Description:** Number of veterans receiving disability compensation in each county at the end of each fiscal year 
+- **Variables:** FIPS code, county name, total recipients
+- **Description:** Number of veterans receiving disability compensation in each county at the end of each fiscal year
 - **Format:** CSV.
 - **Storage:** `data/raw/`
 - **GitHub:** Original files are included in the repository.
@@ -58,13 +70,19 @@ Millie Chu
 
 **Ethical and Legal Considerations:**
 
+The VA metadata identifies the FY2023, FY2024, and FY2025 recipient datasets as CC0 1.0. We retain source citations to document provenance and help others locate the original data.
+
+Blank numeric cells can represent suppressed counts and must not be interpreted as observed zeros. Suppressed values should remain missing, and users should not attempt to reconstruct them from totals or demographic categories. The current cleaning process replaces missing or unparseable numeric values with zero, so the integrated outputs do not fully preserve this distinction. This limitation can affect growth calculations and must be considered when interpreting the findings.
+
+These datasets measure administrative participation in disability compensation at fiscal year end. They should not be interpreted as direct measures of disability prevalence, unmet need, or the quality of services available in a county.
+
 ### 4.2 Geographic Distribution of VA Expenditures (GDX)
 
 - **Source:** U.S. Department of Veterans Affairs.
 - **Data:** VA expenditures by geographic area and program.
 - **Fiscal years:** FY2023, FY2024, FY2025.
-- **Variables:** State, county name, C\&P expenditures
-- **Description:** VA spending by county and program, including Compensation & Pension   
+- **Variables:** State, county name, C&P expenditures
+- **Description:** VA spending by county and program, including Compensation & Pension
 - **Format:** Excel workbooks.
 - **Storage:** `data/raw/`
 - **GitHub:** Original files are included in the repository.
@@ -74,6 +92,12 @@ Millie Chu
 
 **Ethical and Legal Considerations:**
 
+The policy wording below distinguishes GDX’s reuse basis from an explicit CC0 declaration.
+
+The inspected GDX workbooks do not explicitly declare a CC0 license. Their documented reuse basis is the VA’s [Copyright Policy](https://department.va.gov/copyright-policy/), which states that government-produced materials on VA websites are not copyright protected while distinguishing copyrights transferred to the government. The reports identify VA’s National Center for Veterans Analysis and Statistics as their producer. We retain attribution and do not relabel the workbooks as CC0.
+
+Compensation & Pension expenditures include benefits beyond disability compensation alone. Additionally, FY2023 differs from later years in reporting scope. Converting thousands of dollars to dollars resolves the unit difference but does not establish that the expenditure categories are directly comparable. Spending changes across this reporting break therefore require careful qualification.
+
 ### 4.3 VetPop2023 County Data
 
 - **Source:** U.S. Department of Veterans Affairs.
@@ -81,18 +105,27 @@ Millie Chu
 - **Format:** CSV.
 - **Original filename:** `VetPop2023 county data.csv`
 - **Variables:** FIPS, date, veterans
-- **Description:** Estimated and projected veteran population by county, age group, and sex 
+- **Description:** Estimated and projected veteran population by county, age group, and sex
 - **Size:** Approximately 64 MB.
 - **Storage:** University of Illinois Box.
 - **Source page:** [VetPop2023 County Data](https://catalog.data.gov/dataset/vetpop2023-county-data-9l)
 
 **Local file timestamp date:** November 13, 2026.
- 
+
 **Ethical and Legal Considerations:**
 
+The inspected VA metadata identifies VetPop2023 County Data 9L as CC0 1.0. We retain the source citation, model vintage, and reference date to support provenance and reuse.
+
+VetPop contains modeled veteran population estimates and projections rather than observed counts of benefit recipients. Our integrated datasets use the September 30, 2023 population as a fixed baseline. It should not be presented as the actual veteran population in FY2024 or FY2025.
+
+Population-adjusted recipient measures should be described as estimates based on the model. Small population denominators can produce extreme rates, and these rates should not be interpreted as precise disability-prevalence estimates or evidence of individual veterans’ circumstances.
 
 ### 4.4 Data Integrity Verification
-Data integrity across all seven source files was verified prior to cleaning and integration by checking record counts, data types, missing values, duplicate records, geographic key formatting, and numeric sign constraints. In the FY2023–FY2025 VA Disability Compensation recipient files (3,147, 3,148, and 3,148 rows, respectively), zero exact duplicate rows and zero null values were found, all 15 columns were stored as expected integer or object types, and no negative recipient counts occurred; however, county_fips was stored as an integer (causing 4-digit codes for states with leading-zero FIPS prefixes and 1-digit 0 values for non-county rows to lose leading zeros) and county_fips == 0 appeared twice per year under OTHER FOREIGN COUNTRIES and UNKNOWN. In the GDX files (3,819 rows in FY2023, 7,464 in FY2024, and 7,452 in FY2025), all rows carried join_status == "BLOCKED_MISSING_COUNTY_FIPS_IN_SOURCE_CSV" with no county_fips column present; 63 exact duplicate rows appeared in FY2023 and 5 in FY2024, state_fips_if_available was mostly null in FY2024 (7,358 of 7,464 missing) and FY2025 (7,346 of 7,452 missing), and negative values occurred in select expenditure columns (such as construction_usd and general_operating_usd in FY2023, category_2_usd in FY2024, and category_4_usd in FY2025). Finally, IntegrationReady_VetPop2023_County.csv (781,200 rows across 3,150 unique county_fips values, 248 rows per FIPS) contained zero exact duplicates, zero nulls, and no negative veteran counts, but had 4-digit integer FIPS codes (78,864 rows) due to missing leading zeros and PARTIAL_DATE_AGE_SEX_OVERWRITTEN_AS_0_IN_SOURCE_CSV across all rows.
+Data integrity across all seven source files was verified prior to cleaning and integration by checking record counts, data types, missing values, duplicate records, geographic key formatting, and numeric sign constraints. In the FY2023–FY2025 VA Disability Compensation recipient files (3,147, 3,148, and 3,148 rows, respectively), zero exact duplicate rows and zero null values were found, all 15 columns were stored as expected integer or object types, and no negative recipient counts occurred; however, county_fips was stored as an integer (causing 4-digit codes for states with leading-zero FIPS prefixes and 1-digit 0 values for non-county rows to lose leading zeros) and county_fips == 0 appeared twice per year under OTHER FOREIGN COUNTRIES and UNKNOWN.
+
+In the GDX files (3,819 rows in FY2023, 7,464 in FY2024, and 7,452 in FY2025), all rows carried join_status == "BLOCKED_MISSING_COUNTY_FIPS_IN_SOURCE_CSV" with no county_fips column present; 63 exact duplicate rows appeared in FY2023 and 5 in FY2024, state_fips_if_available was mostly null in FY2024 (7,358 of 7,464 missing) and FY2025 (7,346 of 7,452 missing), and negative values occurred in select expenditure columns (such as construction_usd and general_operating_usd in FY2023, category_2_usd in FY2024, and category_4_usd in FY2025).
+
+Finally, IntegrationReady_VetPop2023_County.csv (781,200 rows across 3,150 unique county_fips values, 248 rows per FIPS) contained zero exact duplicates, zero nulls, and no negative veteran counts, but had 4-digit integer FIPS codes (78,864 rows) due to missing leading zeros and PARTIAL_DATE_AGE_SEX_OVERWRITTEN_AS_0_IN_SOURCE_CSV across all rows.
 
 ## 5. Data Quality Assessment
 
@@ -139,8 +172,23 @@ The VetPop2023 county projection file (IntegrationReady_VetPop2023_County.csv, c
 
 ### Merge Statistics
 
+The integration process uses county FIPS codes to combine recipient counts, GDX expenditure records, and the FY2023 VetPop population baseline. Recipient records are retained using left joins so that unmatched geographies remain visible in the final datasets rather than being silently dropped.
+
+| Fiscal year | Recipient rows | GDX matched | GDX unmatched | VetPop matched | VetPop unmatched |
+|---|---:|---:|---:|---:|---:|
+| FY2023 | 3,144 | 3,135 | 9 | 3,135 | 9 |
+| FY2024 | 3,145 | 3,135 | 10 | 3,144 | 1 |
+| FY2025 | 3,145 | 3,135 | 10 | 3,144 | 1 |
+
+No duplicate FIPS codes or unexpected row losses were identified in the integrated outputs.
+
 ### Integration Limitations
 
+The unmatched FY2023 records consist of eight Connecticut historical county geographies and Puerto Rico (FIPS 72000). In FY2024 and FY2025, the unmatched records consist of nine Connecticut planning regions and Puerto Rico. Connecticut's geographic definitions changed, so these records were not forced into an artificial crosswalk.
+
+Puerto Rico is retained in the recipient data but is not matched to the county-level GDX and VetPop datasets. The FY2023 GDX indirect expenditure field is unavailable in the implemented preparation and must not be interpreted as zero.
+
+VetPop2023 is a fixed FY2023 population baseline used for population-adjusted analysis. It does not represent annual population estimates for FY2024 and FY2025.
 
 ## 8. Findings
 
@@ -162,14 +210,10 @@ Using VetPop2023, we calculated estimated disability compensation recipient rate
 ### Method:
 The analysis was conducted using Python, primarily Pandas, NumPy, and Matplotlib. The following steps were performed:
 
-- Used the integrated dataset to alculate absolute and percentage changes in county-level recipient counts and expenditures between FY2023 and FY2025.
-
+- Used the integrated dataset to calculate absolute and percentage changes in county-level recipient counts and expenditures between FY2023 and FY2025.
 - Excluded undefined percentage changes and generated histograms to examine growth distributions.
-
 - Examined the relationship between recipient and expenditure growth using a scatterplot and Pearson correlation.
-
 - Aggregated county-level records by state and visualized growth comparisons using a horizontal bar chart.
-
 - Calculated estimated FY2023 recipient rates using VetPop2023 population projections, excluding missing or nonpositive population values. Generated a histogram and scatterplot to examine recipient rate distributions and their relationship with veteran population size.
 
 ## 9. Reproducing the Analysis
@@ -267,16 +311,29 @@ python scripts/analyze_va_data.py
   - CSV files:
     - `county_growth.csv`
     - `state_growth.csv`
-    - `county_recipient_rates_fy2023.csv`
   - Visualizations:
     - `county_recipient_growth_histogram.png`
     - `county_expenditure_growth_histogram.png`
     - `county_growth_scatterplot.png`
     - `state_growth_comparison.png`
-    - `county_recipient_rate_histogram.png`
-    - `population_recipient_rate_scatterplot.png`
 
 ### Workflow Automation
+
+The complete project workflow can be run using the automation script:
+
+```bash
+python scripts/run_pipeline.py
+```
+
+This script runs the data preparation, integration, quality assessment, and analysis steps in sequence. It also downloads the VetPop2023 dataset from Box if the required raw file is not already available.
+
+Before running the pipeline, install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The script generates the integrated datasets, quality assessment reports, analysis CSV files, and visualizations in their respective output folders.
 
 ## 10. Metadata and Data Documentation
 
@@ -427,50 +484,16 @@ Our project can be mapped to the Digital Curation Centre’s [Curation Lifecycle
 The lifecycle is iterative. For example, identifying suppressed recipient counts represented as zero requires returning to cleaning before interpreting the resulting trends. Likewise, discovering incompatible geographic boundaries requires reviewing the integration rules rather than forcing a match.
 
 The [source documentation](docs/data_sources.md), [checksum manifest](data/raw/SHA256SUMS.txt), [processing scripts](scripts/), and [integration QA report](data/processed/integrated/Integration_QA_Summary.csv) provide evidence connecting these stages.
-3. Fill the three “Ethical and Legal Considerations” fields in Section 4
-Section 4.1 — VA Disability Compensation Recipients by County
-
-The VA metadata identifies the FY2023, FY2024, and FY2025 recipient datasets as CC0 1.0. We retain source citations to document provenance and help others locate the original data.
-
-Blank numeric cells can represent suppressed counts and must not be interpreted as observed zeros. Suppressed values should remain missing, and users should not attempt to reconstruct them from totals or demographic categories. The current cleaning process replaces missing or unparseable numeric values with zero, so the integrated outputs do not fully preserve this distinction. This limitation can affect growth calculations and must be considered when interpreting the findings.
-
-These datasets measure administrative participation in disability compensation at fiscal year end. They should not be interpreted as direct measures of disability prevalence, unmet need, or the quality of services available in a county.
-Section 4.2 — Geographic Distribution of VA Expenditures
-
-The policy wording below distinguishes GDX’s reuse basis from an explicit CC0 declaration. 
-
-The inspected GDX workbooks do not explicitly declare a CC0 license. Their documented reuse basis is the VA’s [Copyright Policy](https://department.va.gov/copyright-policy/), which states that government-produced materials on VA websites are not copyright protected while distinguishing copyrights transferred to the government. The reports identify VA’s National Center for Veterans Analysis and Statistics as their producer. We retain attribution and do not relabel the workbooks as CC0.
-
-Compensation & Pension expenditures include benefits beyond disability compensation alone. Additionally, FY2023 differs from later years in reporting scope. Converting thousands of dollars to dollars resolves the unit difference but does not establish that the expenditure categories are directly comparable. Spending changes across this reporting break therefore require careful qualification.
-Section 4.3 — VetPop2023 County Data
-
-The inspected VA metadata identifies VetPop2023 County Data 9L as CC0 1.0. We retain the source citation, model vintage, and reference date to support provenance and reuse.
-
-VetPop contains modeled veteran population estimates and projections rather than observed counts of benefit recipients. Our integrated datasets use the September 30, 2023 population as a fixed baseline. It should not be presented as the actual veteran population in FY2024 or FY2025.
-
-Population-adjusted recipient measures should be described as estimates based on the model. Small population denominators can produce extreme rates, and these rates should not be interpreted as precise disability-prevalence estimates or evidence of individual veterans’ circumstances.
-4. Fill Section 11 — Metadata and Data Documentation
-Use these links after adding DataDictionary.md at the repository root and dataset_metadata.jsonld inside metadata/. They are not currently in the repository.
-
-### Data Dictionary
-
-The [data dictionary](DataDictionary.md) documents the 21 columns in the integrated FY2023–FY2025 datasets and the variables in the county and state growth outputs. It describes variable meanings, data types, units, source fields or calculations, missing-value handling, and known limitations.
-
-Geographic identifiers such as `county_fips` should be stored as text to preserve leading zeros. The disability-rating columns ending in `_pct` contain counts of recipients within rating bands, not percentage values. Expenditure fields are expressed in nominal U.S. dollars, while `veteran_population_fy2023` represents a fixed modeled population baseline.
-
-The dictionary distinguishes missing expenditure or population matches from observed values. It also records the current recipient-cleaning limitation: suppressed source values may appear as zero in the integrated files. The FY2023 indirect-expenditure column is missing by design and should not be interpreted as zero spending.
-
-Dictionary definitions must be updated whenever variables, calculations, or missing-value treatments change. Additional population-rate outputs should be documented when their generating code and output files are added to the repository.
 
 ### Machine-Readable Metadata
 
-The [machine-readable metadata](metadata/dataset_metadata.jsonld) uses the Schema.org `Dataset` vocabulary in JSON-LD format. It describes the project and its seven source datasets, including titles, contributors or publishers, source locations, temporal and geographic coverage, measured variables, and source-specific rights information.
+The [machine-readable metadata](data_dictionary_metadata.jsonld) uses the Schema.org `Dataset` vocabulary in JSON-LD format. It describes the project and its seven source datasets, including titles, contributors or publishers, source locations, temporal and geographic coverage, measured variables, and source-specific rights information.
 
 The project description connects the integrated datasets to their source datasets and identifies the reviewed repository version. Distribution information records the locations and formats of the integrated files. The metadata also documents limitations involving geographic compatibility, recipient suppression, and expenditure definitions.
 
 Source licensing is recorded separately rather than applying one blanket license to all inputs. The metadata should be refreshed after final corrections so that its variables, file locations, hashes, and limitations match the released artifacts.
-5. Fill Section 12 — Licensing
-The Code License paragraph below accurately describes the current repository, but it must be replaced once your team chooses and adds a license.
+
+## 11. Licensing
 
 ### Code License
 
@@ -509,7 +532,6 @@ Official documentation and licensing information are available through:
 - [NumPy](https://numpy.org/)
 - [openpyxl](https://openpyxl.readthedocs.io/)
 - [Matplotlib](https://matplotlib.org/)
-6. Add a References section
 
 ## References
 
@@ -537,5 +559,3 @@ Official documentation and licensing information are available through:
 - NumPy Developers. *NumPy documentation*. https://numpy.org/doc/
 - openpyxl contributors. *openpyxl documentation*. https://openpyxl.readthedocs.io/
 - Matplotlib Development Team. *Matplotlib documentation*. https://matplotlib.org/stable/
-
-

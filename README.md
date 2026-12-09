@@ -525,7 +525,7 @@ Source licensing is recorded separately rather than applying one blanket license
 
 ### Code License
 
-A license for the team’s original project code has not yet been specified in the repository. Before the final release, the contributors must select a license, include its full text in a `LICENSE` file, and update this section to identify and link that license. The source datasets’ licenses do not automatically apply to the team’s Python scripts.
+The original Python code developed for this project is licensed under the [MIT License](LICENSE). This license applies to the team's original project code and documentation, not automatically to third-party datasets or software dependencies. Source dataset rights and attribution are documented separately below.
 
 ### Data Licenses
 

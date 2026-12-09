@@ -216,7 +216,35 @@ The analysis was conducted using Python, primarily Pandas, NumPy, and Matplotlib
 - Aggregated county-level records by state and visualized growth comparisons using a horizontal bar chart.
 - Calculated estimated FY2023 recipient rates using VetPop2023 population projections, excluding missing or nonpositive population values. Generated a histogram and scatterplot to examine recipient rate distributions and their relationship with veteran population size.
 
-## 9. Reproducing the Analysis
+
+## 9. Future Work
+
+Several improvements could strengthen the accuracy and usefulness of this project. One important next step is to improve how suppressed recipient values are handled. The current cleaning process replaces missing or unparseable numeric values with zero, even though some blank values may represent suppressed information. Future work should preserve these values as missing and regenerate the cleaned, integrated, and analysis datasets to reduce potential inaccuracies in recipient growth calculations.
+
+Another area for improvement is expenditure comparability across fiscal years. The GDX datasets use different reporting structures and expenditure categories across FY2023, FY2024, and FY2025. Although monetary values were standardized into dollars, the underlying reporting differences remain. Future work could investigate whether a consistent expenditure measure can be established across all three years or whether comparisons should be limited to more directly comparable categories.
+
+Geographic matching could also be improved. The current analysis retains unmatched records, including Connecticut historical county geographies and Puerto Rico, rather than forcing them into potentially inaccurate county matches. Future work could investigate authoritative geographic crosswalks to determine whether additional records can be matched reliably while preserving the original geographic definitions.
+
+The population-adjusted analysis could be expanded using veteran population estimates that correspond to FY2024 and FY2025. Currently, VetPop2023 provides only a fixed FY2023 population baseline. Using appropriately aligned population estimates would allow future analysis to examine how recipient rates change over time rather than relying on a single population reference year.
+
+Finally, additional analysis could examine recipient characteristics such as age, sex, and disability-rating categories, provided that suppressed values and source-data limitations are addressed. The project could also benefit from further reproducibility testing, updated dependency documentation, and periodic updates to its metadata and data dictionary.
+
+
+## 10. Challenges
+
+One of the main challenges in this project was integrating multiple VA datasets that differed in structure, format, and geographic identifiers. The recipient datasets, GDX expenditure workbooks, and VetPop2023 population data were organized differently and required separate cleaning and standardization steps before they could be combined. Developing individual scripts for each processing stage and coordinating them through an automated pipeline helped address these differences.
+
+Geographic matching was another significant challenge. Some source files contained FIPS codes stored as integers, which caused leading zeros to be lost. These identifiers had to be standardized into consistent five-character strings before integration. Additionally, the GDX source data did not provide populated county FIPS identifiers in its original CSV structure, requiring additional geographic preparation and matching. Connecticut's changing geographic definitions and Puerto Rico's territory-wide records also created unmatched observations. Rather than forcing potentially inaccurate matches, these records were retained and documented in the integration quality reports.
+
+Data quality and missing values presented further difficulties. Some blank numeric values in the recipient datasets may represent suppressed information rather than actual zeros. The current cleaning process converts missing or unparseable numeric values to zero, which can affect recipient totals and percentage-change calculations. This limitation was documented, but correcting the treatment of suppressed values remains an important area for improvement.
+
+Another challenge involved differences in expenditure reporting across fiscal years. The GDX workbooks use different layouts and categories, and FY2023 reporting differs from later years. Although the monetary values were standardized into dollars, this did not eliminate the underlying differences in reporting scope. Compensation and Pension expenditures also include benefits beyond disability compensation alone, requiring caution when interpreting expenditure trends.
+
+The VetPop2023 dataset introduced additional limitations because it contains projected population estimates rather than observed recipient counts. Its long-format structure required aggregation to county-level population totals. Furthermore, the dataset provides a fixed FY2023 baseline, which cannot be treated as the actual veteran population for FY2024 or FY2025. Corrupted demographic metadata also limited the reliability of more detailed age- and sex-based analysis.
+
+Finally, ensuring reproducibility required organizing source files, dependencies, and processing scripts so that another user could run the project. The large VetPop2023 source file had to be stored externally on University of Illinois Box, with a download script provided for retrieval. Existing processing scripts also expected specific filenames in the project root, so the automated pipeline stages temporary copies, transfers generated outputs into the appropriate folders, and removes temporary files after execution. Testing and coordinating these steps helped establish a more organized and repeatable workflow.
+
+## 11. Reproducing the Analysis
 
 ### Workflow Overview
 
@@ -335,7 +363,7 @@ python -m pip install -r requirements.txt
 
 The script generates the integrated datasets, quality assessment reports, analysis CSV files, and visualizations in their respective output folders.
 
-## 10. Metadata and Data Documentation
+## 12. Metadata and Data Documentation
 
 ### Data Dictionary
 #### Overview
@@ -493,7 +521,7 @@ The project description connects the integrated datasets to their source dataset
 
 Source licensing is recorded separately rather than applying one blanket license to all inputs. The metadata should be refreshed after final corrections so that its variables, file locations, hashes, and limitations match the released artifacts.
 
-## 11. Licensing
+## 13. Licensing
 
 ### Code License
 
